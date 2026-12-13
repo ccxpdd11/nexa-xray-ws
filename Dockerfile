@@ -9,7 +9,7 @@ RUN apk add --no-cache ca-certificates curl unzip nginx \
     && unzip -o /tmp/xray.zip -d /usr/local/bin xray \
     && chmod +x /usr/local/bin/xray \
     && rm -f /tmp/xray.zip \
-    && apk add --no-cache upx && upx --best --lzma /usr/local/bin/xray && apk del upx curl unzip ca-certificates && mkdir -p /run/nginx /var/www/html
+    && mkdir -p /run/nginx /var/www/html
 
 COPY index.html /var/www/html/index.html
 COPY entrypoint.sh /entrypoint.sh
